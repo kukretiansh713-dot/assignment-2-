@@ -1,0 +1,602 @@
+1. Input and display elements of a 1D array
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter " << n << " elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Array elements: ";
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+2. Find the sum of all elements in a 1D array
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+    int sum = 0;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        sum += a[i];
+    }
+
+    cout << "Sum: " << sum;
+    return 0;
+}
+3. Find the maximum and minimum elements
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    int maximum = a[0];
+    int minimum = a[0];
+
+    for (int i = 1; i < n; i++) {
+        if (a[i] > maximum) maximum = a[i];
+        if (a[i] < minimum) minimum = a[i];
+    }
+
+    cout << "Maximum: " << maximum << '\n';
+    cout << "Minimum: " << minimum;
+    return 0;
+}
+4. Reverse a 1D array
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Reversed array: ";
+    for (int i = n - 1; i >= 0; i--)
+        cout << a[i] << " ";
+
+    return 0;
+}
+5. Count even and odd numbers among 10 inputs
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number, evenCount = 0, oddCount = 0;
+
+    cout << "Enter 10 numbers: ";
+    for (int i = 0; i < 10; i++) {
+        cin >> number;
+
+        if (number % 2 == 0)
+            evenCount++;
+        else
+            oddCount++;
+    }
+
+    cout << "Even numbers: " << evenCount << '\n';
+    cout << "Odd numbers: " << oddCount;
+    return 0;
+}
+6. Search for an element in a 1D array without using functions
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100], target;
+    bool found = false;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the element to search for: ";
+    cin >> target;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i] == target) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) cout << "Element found";
+    else cout << "Element not found";
+
+    return 0;
+}
+7. Input and display a 2D array
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols, a[10][10];
+
+    cout << "Enter rows and columns: ";
+    cin >> rows >> cols;
+
+    cout << "Enter the matrix elements:\n";
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            cin >> a[i][j];
+
+    cout << "Matrix:\n";
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++)
+            cout << a[i][j] << " ";
+        cout << '\n';
+    }
+
+    return 0;
+}
+8. Add two matrices
+The matrices must have the same number of rows and columns.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    int a[10][10], b[10][10], sum[10][10];
+
+    cout << "Enter rows and columns: ";
+    cin >> rows >> cols;
+
+    cout << "Enter the first matrix:\n";
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            cin >> a[i][j];
+
+    cout << "Enter the second matrix:\n";
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            cin >> b[i][j];
+
+    cout << "Sum:\n";
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+            cout << sum[i][j] << " ";
+        }
+        cout << '\n';
+    }
+
+    return 0;
+}
+9. Subtract two matrices
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    int a[10][10], b[10][10], difference[10][10];
+
+    cout << "Enter rows and columns: ";
+    cin >> rows >> cols;
+
+    cout << "Enter the first matrix:\n";
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            cin >> a[i][j];
+
+    cout << "Enter the second matrix:\n";
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            cin >> b[i][j];
+
+    cout << "Difference (first matrix - second matrix):\n";
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            difference[i][j] = a[i][j] - b[i][j];
+            cout << difference[i][j] << " ";
+        }
+        cout << '\n';
+    }
+
+    return 0;
+}
+10. Multiply two matrices
+The number of columns in the first matrix must equal the number of rows in the second.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rowsA, colsA, rowsB, colsB;
+    int a[10][10], b[10][10], product[10][10] = {};
+
+    cout << "Enter rows and columns of the first matrix: ";
+    cin >> rowsA >> colsA;
+
+    cout << "Enter rows and columns of the second matrix: ";
+    cin >> rowsB >> colsB;
+
+    if (colsA != rowsB) {
+        cout << "These matrices cannot be multiplied";
+        return 0;
+    }
+
+    cout << "Enter the first matrix:\n";
+    for (int i = 0; i < rowsA; i++)
+        for (int j = 0; j < colsA; j++)
+            cin >> a[i][j];
+
+    cout << "Enter the second matrix:\n";
+    for (int i = 0; i < rowsB; i++)
+        for (int j = 0; j < colsB; j++)
+            cin >> b[i][j];
+
+    for (int i = 0; i < rowsA; i++)
+        for (int j = 0; j < colsB; j++)
+            for (int k = 0; k < colsA; k++)
+                product[i][j] += a[i][k] * b[k][j];
+
+    cout << "Product:\n";
+    for (int i = 0; i < rowsA; i++) {
+        for (int j = 0; j < colsB; j++)
+            cout << product[i][j] << " ";
+        cout << '\n';
+    }
+
+    return 0;
+}
+11. Bubble Sort in ascending order
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (a[j] > a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+
+    cout << "Sorted in ascending order: ";
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+12. Bubble Sort in descending order
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (a[j] < a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+
+    cout << "Sorted in descending order: ";
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+13. Sort student names using Bubble Sort
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int n;
+    string names[100];
+
+    cout << "Enter the number of students: ";
+    cin >> n;
+
+    cout << "Enter each name on a separate line:\n";
+    cin.ignore();
+
+    for (int i = 0; i < n; i++)
+        getline(cin, names[i]);
+
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (names[j] > names[j + 1]) {
+                string temp = names[j];
+                names[j] = names[j + 1];
+                names[j + 1] = temp;
+            }
+
+    cout << "Names in alphabetical order:\n";
+    for (int i = 0; i < n; i++)
+        cout << names[i] << '\n';
+
+    return 0;
+}
+14. Search using Linear Search
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100], target, position = -1;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the element to search for: ";
+    cin >> target;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i] == target) {
+            position = i;
+            break;
+        }
+    }
+
+    if (position == -1)
+        cout << "Element not found";
+    else
+        cout << "Element found at position " << position + 1;
+
+    return 0;
+}
+15. Search using Binary Search
+The array must be sorted in ascending order before searching.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100], target;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the sorted elements in ascending order: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the element to search for: ";
+    cin >> target;
+
+    int low = 0, high = n - 1;
+    int position = -1;
+
+    while (low <= high) {
+        int middle = low + (high - low) / 2;
+
+        if (a[middle] == target) {
+            position = middle;
+            break;
+        } else if (a[middle] < target) {
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+
+    if (position == -1)
+        cout << "Element not found";
+    else
+        cout << "Element found at position " << position + 1;
+
+    return 0;
+}
+16. Count occurrences using Linear Search
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100], target, count = 0;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the element to count: ";
+    cin >> target;
+
+    for (int i = 0; i < n; i++)
+        if (a[i] == target)
+            count++;
+
+    cout << "Occurrences: " << count;
+    return 0;
+}
+17. Check whether a number is present using Linear Search
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100], target;
+    bool found = false;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter the elements: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the number to check: ";
+    cin >> target;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i] == target) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) cout << "Number is present";
+    else cout << "Number is not present";
+
+    return 0;
+}
+18. Binary Search for integers
+The array must be sorted in ascending order.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100], target;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter sorted integers: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the integer to search for: ";
+    cin >> target;
+
+    int low = 0, high = n - 1;
+    bool found = false;
+
+    while (low <= high) {
+        int middle = low + (high - low) / 2;
+
+        if (a[middle] == target) {
+            found = true;
+            break;
+        } else if (a[middle] < target) {
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+
+    if (found) cout << "Integer found";
+    else cout << "Integer not found";
+
+    return 0;
+}
+19. Binary Search for floating-point numbers
+Enter the numbers in ascending order.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    double a[100], target;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter sorted decimal numbers: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter the number to search for: ";
+    cin >> target;
+
+    int low = 0, high = n - 1;
+    int position = -1;
+
+    while (low <= high) {
+        int middle = low + (high - low) / 2;
+
+        if (a[middle] == target) {
+            position = middle;
+            break;
+        } else if (a[middle] < target) {
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+
+    if (position == -1)
+        cout << "Number not found";
+    else
+        cout << "Number found at position " << position + 1;
+
+    return 0;
+}
+20. Find the largest element in a sorted array using Binary Search
+This program assumes the array is sorted in ascending order. It uses binary search to locate the final position.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, a[100];
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Array must contain at least one element";
+        return 0;
+    }
+
+    cout << "Enter the elements in ascending order: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    int low = 0, high = n - 1;
+    int largestIndex = -1;
+
+    while (low <= high) {
+        int middle = low + (high - low) / 2;
+
+        if (middle == n - 1) {
+            largestIndex = middle;
+            break;
+        } else {
+            low = middle + 1;
+        }
+    }
+
+    cout << "Largest element: " << a[largestIndex];
+    return 0;
+}
