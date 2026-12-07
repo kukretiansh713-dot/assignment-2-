@@ -1,0 +1,672 @@
+1. Print 1 to 10, skipping 5 with continue
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        if (i == 5) continue;
+        cout << i << " ";
+    }
+    return 0;
+}
+2. Print 1 to 10, stopping at 7 with break
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        if (i == 7) break;
+        cout << i << " ";
+    }
+    return 0;
+}
+3. Search for a number in a sequence using break
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, target;
+    cout << "How many numbers? ";
+    cin >> n;
+
+    int numbers[100];
+    cout << "Enter the numbers: ";
+    for (int i = 0; i < n; i++)
+        cin >> numbers[i];
+
+    cout << "Enter the number to search for: ";
+    cin >> target;
+
+    bool found = false;
+    for (int i = 0; i < n; i++) {
+        if (numbers[i] == target) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found)
+        cout << "Number found";
+    else
+        cout << "Number not found";
+
+    return 0;
+}
+4. Print even numbers from 1 to 20, skipping multiples of 4
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 20; i++) {
+        if (i % 2 != 0) continue;
+        if (i % 4 == 0) continue;
+        cout << i << " ";
+    }
+    return 0;
+}
+5. Menu-driven calculator with default
+#include <iostream>
+using namespace std;
+
+int main() {
+    int choice;
+    double a, b;
+
+    do {
+        cout << "\n1. Add  2. Subtract  3. Multiply  4. Divide  5. Exit\n";
+        cout << "Choose an option: ";
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 4) {
+            cout << "Enter two numbers: ";
+            cin >> a >> b;
+        }
+
+        switch (choice) {
+            case 1: cout << "Result: " << a + b; break;
+            case 2: cout << "Result: " << a - b; break;
+            case 3: cout << "Result: " << a * b; break;
+            case 4:
+                if (b == 0) cout << "Cannot divide by zero";
+                else cout << "Result: " << a / b;
+                break;
+            case 5: cout << "Goodbye"; break;
+            default: cout << "Invalid option";
+        }
+    } while (choice != 5);
+
+    return 0;
+}
+6. Check whether a number is prime, using break
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+    cout << "Enter an integer: ";
+    cin >> number;
+
+    bool isPrime = number >= 2;
+
+    for (int i = 2; i <= number / i && isPrime; i++) {
+        if (number % i == 0) {
+            isPrime = false;
+            break;
+        }
+    }
+
+    if (isPrime) cout << "Prime number";
+    else cout << "Not a prime number";
+
+    return 0;
+}
+7. Read numbers until -1; skip other negative numbers
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+
+    while (true) {
+        cout << "Enter a number (-1 to stop): ";
+        cin >> number;
+
+        if (number == -1) break;
+        if (number < 0) continue;
+
+        cout << "Accepted: " << number << '\n';
+    }
+
+    return 0;
+}
+8. Print a multiplication table until the product exceeds 50
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+    cout << "Enter a number: ";
+    cin >> number;
+
+    for (int i = 1; ; i++) {
+        int product = number * i;
+        if (product > 50) break;
+
+        cout << number << " x " << i << " = " << product << '\n';
+    }
+
+    return 0;
+}
+9. Demonstrate the default case in switch
+#include <iostream>
+using namespace std;
+
+int main() {
+    int choice;
+    cout << "Enter 1 or 2: ";
+    cin >> choice;
+
+    switch (choice) {
+        case 1: cout << "You chose one"; break;
+        case 2: cout << "You chose two"; break;
+        default: cout << "No matching case";
+    }
+
+    return 0;
+}
+10. Count positive numbers until the user enters 0
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number, count = 0;
+
+    while (true) {
+        cout << "Enter a number (0 to stop): ";
+        cin >> number;
+
+        if (number == 0) break;
+        if (number > 0) count++;
+    }
+
+    cout << "Positive numbers entered: " << count;
+    return 0;
+}
+11. Calculate factorial using a while loop
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    unsigned long long factorial = 1;
+
+    cout << "Enter a number from 0 to 20: ";
+    cin >> n;
+
+    if (n < 0 || n > 20) {
+        cout << "Please enter a number from 0 to 20";
+        return 0;
+    }
+
+    int i = 1;
+    while (i <= n) {
+        factorial *= i;
+        i++;
+    }
+
+    cout << n << "! = " << factorial;
+    return 0;
+}
+12. Generate Fibonacci series using a while loop
+#include <iostream>
+using namespace std;
+
+int main() {
+    int terms;
+    long long first = 0, second = 1;
+
+    cout << "Enter the number of terms: ";
+    cin >> terms;
+
+    int i = 0;
+    while (i < terms) {
+        cout << first << " ";
+        long long next = first + second;
+        first = second;
+        second = next;
+        i++;
+    }
+
+    return 0;
+}
+13. Print all prime numbers between 1 and N
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter N: ";
+    cin >> n;
+
+    for (int number = 2; number <= n; number++) {
+        bool isPrime = true;
+
+        for (int i = 2; i <= number / i; i++) {
+            if (number % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        if (isPrime) cout << number << " ";
+    }
+
+    return 0;
+}
+14. Check whether a number is an Armstrong number
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+    cout << "Enter a non-negative integer: ";
+    cin >> number;
+
+    if (number < 0) {
+        cout << "Not an Armstrong number";
+        return 0;
+    }
+
+    int digits = 0, temp = number;
+    do {
+        digits++;
+        temp /= 10;
+    } while (temp > 0);
+
+    int sum = 0;
+    temp = number;
+
+    do {
+        int digit = temp % 10;
+        int power = 1;
+
+        for (int i = 0; i < digits; i++)
+            power *= digit;
+
+        sum += power;
+        temp /= 10;
+    } while (temp > 0);
+
+    if (sum == number) cout << "Armstrong number";
+    else cout << "Not an Armstrong number";
+
+    return 0;
+}
+15. Display Armstrong numbers between 1 and 500
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int number = 1; number <= 500; number++) {
+        int digits = 0, temp = number;
+
+        do {
+            digits++;
+            temp /= 10;
+        } while (temp > 0);
+
+        int sum = 0;
+        temp = number;
+
+        do {
+            int digit = temp % 10;
+            int power = 1;
+
+            for (int i = 0; i < digits; i++)
+                power *= digit;
+
+            sum += power;
+            temp /= 10;
+        } while (temp > 0);
+
+        if (sum == number)
+            cout << number << " ";
+    }
+
+    return 0;
+}
+16. Check whether a number is perfect
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number, sum = 0;
+    cout << "Enter a positive integer: ";
+    cin >> number;
+
+    for (int i = 1; i <= number / 2; i++) {
+        if (number % i == 0)
+            sum += i;
+    }
+
+    if (number > 0 && sum == number)
+        cout << "Perfect number";
+    else
+        cout << "Not a perfect number";
+
+    return 0;
+}
+17. Display perfect numbers between 1 and 1000
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int number = 1; number <= 1000; number++) {
+        int sum = 0;
+
+        for (int i = 1; i <= number / 2; i++) {
+            if (number % i == 0)
+                sum += i;
+        }
+
+        if (sum == number)
+            cout << number << " ";
+    }
+
+    return 0;
+}
+18. Check whether a number is a strong number
+A strong number equals the sum of the factorials of its digits.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number, sum = 0;
+    cout << "Enter a non-negative integer: ";
+    cin >> number;
+
+    if (number < 0) {
+        cout << "Not a strong number";
+        return 0;
+    }
+
+    int temp = number;
+
+    do {
+        int digit = temp % 10;
+        int factorial = 1;
+
+        for (int i = 1; i <= digit; i++)
+            factorial *= i;
+
+        sum += factorial;
+        temp /= 10;
+    } while (temp > 0);
+
+    if (sum == number) cout << "Strong number";
+    else cout << "Not a strong number";
+
+    return 0;
+}
+19. Display strong numbers between 1 and 500
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int number = 1; number <= 500; number++) {
+        int temp = number, sum = 0;
+
+        do {
+            int digit = temp % 10;
+            int factorial = 1;
+
+            for (int i = 1; i <= digit; i++)
+                factorial *= i;
+
+            sum += factorial;
+            temp /= 10;
+        } while (temp > 0);
+
+        if (sum == number)
+            cout << number << " ";
+    }
+
+    return 0;
+}
+20. Reverse a number and check whether it is a palindrome
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number, original, reversed = 0;
+    cout << "Enter a non-negative integer: ";
+    cin >> number;
+
+    if (number < 0) {
+        cout << "Please enter a non-negative integer";
+        return 0;
+    }
+
+    original = number;
+    int temp = number;
+
+    while (temp > 0) {
+        reversed = reversed * 10 + temp % 10;
+        temp /= 10;
+    }
+
+    cout << "Reverse: " << reversed << '\n';
+
+    if (original == reversed) cout << "Palindrome";
+    else cout << "Not a palindrome";
+
+    return 0;
+}
+21. Find the sum of even and odd digits
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long number;
+    int evenSum = 0, oddSum = 0;
+
+    cout << "Enter an integer: ";
+    cin >> number;
+
+    if (number < 0) number = -number;
+
+    while (number > 0) {
+        int digit = number % 10;
+
+        if (digit % 2 == 0) evenSum += digit;
+        else oddSum += digit;
+
+        number /= 10;
+    }
+
+    cout << "Sum of even digits: " << evenSum << '\n';
+    cout << "Sum of odd digits: " << oddSum;
+
+    return 0;
+}
+22. Check whether a number is a Harshad number
+A Harshad number is divisible by the sum of its digits.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number, sum = 0;
+    cout << "Enter a positive integer: ";
+    cin >> number;
+
+    if (number <= 0) {
+        cout << "Please enter a positive integer";
+        return 0;
+    }
+
+    int temp = number;
+    while (temp > 0) {
+        sum += temp % 10;
+        temp /= 10;
+    }
+
+    if (number % sum == 0) cout << "Harshad number";
+    else cout << "Not a Harshad number";
+
+    return 0;
+}
+23. Display Harshad numbers between 1 and 100
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int number = 1; number <= 100; number++) {
+        int temp = number, sum = 0;
+
+        while (temp > 0) {
+            sum += temp % 10;
+            temp /= 10;
+        }
+
+        if (number % sum == 0)
+            cout << number << " ";
+    }
+
+    return 0;
+}
+24. Display multiplication tables from 1 to 10
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int number = 1; number <= 10; number++) {
+        cout << "\nTable of " << number << ":\n";
+
+        for (int i = 1; i <= 10; i++)
+            cout << number << " x " << i << " = " << number * i << '\n';
+    }
+
+    return 0;
+}
+25. Print the prime factors of a number
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+    cout << "Enter an integer greater than 1: ";
+    cin >> number;
+
+    if (number <= 1) {
+        cout << "Enter a number greater than 1";
+        return 0;
+    }
+
+    cout << "Prime factors: ";
+
+    for (int factor = 2; factor <= number / factor; factor++) {
+        while (number % factor == 0) {
+            cout << factor << " ";
+            number /= factor;
+        }
+    }
+
+    if (number > 1)
+        cout << number;
+
+    return 0;
+}
+26. Find the LCM of two numbers using a loop
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long a, b;
+    cout << "Enter two non-negative integers: ";
+    cin >> a >> b;
+
+    if (a == 0 || b == 0) {
+        cout << "LCM: 0";
+        return 0;
+    }
+
+    long long larger = (a > b) ? a : b;
+    long long lcm = larger;
+
+    while (lcm % a != 0 || lcm % b != 0)
+        lcm += larger;
+
+    cout << "LCM: " << lcm;
+    return 0;
+}
+27. Find the GCD of two numbers using a loop
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two non-negative integers: ";
+    cin >> a >> b;
+
+    int gcd = 1;
+    int limit = (a < b) ? a : b;
+
+    for (int i = 1; i <= limit; i++) {
+        if (a % i == 0 && b % i == 0)
+            gcd = i;
+    }
+
+    cout << "GCD: " << gcd;
+    return 0;
+}
+28. Find the sum of 1 + 2 + 3 + ... + N
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    long long sum = 0;
+
+    cout << "Enter N: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++)
+        sum += i;
+
+    cout << "Sum: " << sum;
+    return 0;
+}
+29. Find the sum of 1² + 2² + 3² + ... + N²
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    long long sum = 0;
+
+    cout << "Enter N: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++)
+        sum += 1LL * i * i;
+
+    cout << "Sum of squares: " << sum;
+    return 0;
+}
+30. Find the sum of 1³ + 2³ + 3³ + ... + N³
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    long long sum = 0;
+
+    cout << "Enter N: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++)
+        sum += 1LL * i * i * i;
+
+    cout << "Sum of cubes: " << sum;
+    return 0;
+}
