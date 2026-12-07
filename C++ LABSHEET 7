@@ -1,0 +1,489 @@
+1. Find string length using strlen()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char text[200];
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    cout << "Length: " << strlen(text);
+    return 0;
+}
+2. Count vowels using strlen()
+#include <iostream>
+#include <cstring>
+#include <cctype>
+using namespace std;
+
+int main() {
+    char text[200];
+    int count = 0;
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    for (int i = 0; i < strlen(text); i++) {
+        char ch = tolower(static_cast<unsigned char>(text[i]));
+        if (ch == 'a' || ch == 'e' || ch == 'i' ||
+            ch == 'o' || ch == 'u')
+            count++;
+    }
+
+    cout << "Number of vowels: " << count;
+    return 0;
+}
+3. Copy one string to another using strcpy()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char original[200], copy[200];
+
+    cout << "Enter a string: ";
+    cin.getline(original, 200);
+
+    strcpy(copy, original);
+
+    cout << "Copied string: " << copy;
+    return 0;
+}
+4. Check whether two strings are equal using strcpy() and comparison
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char first[200], second[200], copy[200];
+
+    cout << "Enter the first string: ";
+    cin.getline(first, 200);
+
+    cout << "Enter the second string: ";
+    cin.getline(second, 200);
+
+    strcpy(copy, first);
+
+    if (strcmp(copy, second) == 0)
+        cout << "The strings are equal";
+    else
+        cout << "The strings are not equal";
+
+    return 0;
+}
+5. Concatenate two strings using strcat()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char first[400], second[200];
+
+    cout << "Enter the first string: ";
+    cin.getline(first, 200);
+
+    cout << "Enter the second string: ";
+    cin.getline(second, 200);
+
+    strcat(first, second);
+
+    cout << "Joined string: " << first;
+    return 0;
+}
+6. Join first name and last name using strcat()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char firstName[50], lastName[50], fullName[110];
+
+    cout << "Enter first name: ";
+    cin.getline(firstName, 50);
+
+    cout << "Enter last name: ";
+    cin.getline(lastName, 50);
+
+    strcpy(fullName, firstName);
+    strcat(fullName, " ");
+    strcat(fullName, lastName);
+
+    cout << "Full name: " << fullName;
+    return 0;
+}
+7. Compare two strings using strcmp()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char first[200], second[200];
+
+    cout << "Enter the first string: ";
+    cin.getline(first, 200);
+
+    cout << "Enter the second string: ";
+    cin.getline(second, 200);
+
+    int result = strcmp(first, second);
+
+    if (result == 0)
+        cout << "Both strings are equal";
+    else if (result < 0)
+        cout << "The first string comes before the second";
+    else
+        cout << "The first string comes after the second";
+
+    return 0;
+}
+8. Check whether two strings are equal, case-sensitive
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char first[200], second[200];
+
+    cout << "Enter the first string: ";
+    cin.getline(first, 200);
+
+    cout << "Enter the second string: ";
+    cin.getline(second, 200);
+
+    if (strcmp(first, second) == 0)
+        cout << "The strings are equal";
+    else
+        cout << "The strings are not equal";
+
+    return 0;
+}
+9. Arrange strings alphabetically using Bubble Sort and strcmp()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char names[20][50], temp[50];
+    int n;
+
+    cout << "How many names? ";
+    cin >> n;
+    cin.ignore();
+
+    cout << "Enter each name on a separate line:\n";
+    for (int i = 0; i < n; i++)
+        cin.getline(names[i], 50);
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (strcmp(names[j], names[j + 1]) > 0) {
+                strcpy(temp, names[j]);
+                strcpy(names[j], names[j + 1]);
+                strcpy(names[j + 1], temp);
+            }
+        }
+    }
+
+    cout << "Names in alphabetical order:\n";
+    for (int i = 0; i < n; i++)
+        cout << names[i] << '\n';
+
+    return 0;
+}
+10. Reverse a string using strrev()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+// strrev is nonstandard, so this version works in standard C++.
+char* strrev(char* text) {
+    int length = strlen(text);
+
+    for (int i = 0; i < length / 2; i++) {
+        char temp = text[i];
+        text[i] = text[length - 1 - i];
+        text[length - 1 - i] = temp;
+    }
+
+    return text;
+}
+
+int main() {
+    char text[200];
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    cout << "Reversed string: " << strrev(text);
+    return 0;
+}
+11. Check whether a string is a palindrome using strrev()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+// strrev is nonstandard, so this version works in standard C++.
+char* strrev(char* text) {
+    int length = strlen(text);
+
+    for (int i = 0; i < length / 2; i++) {
+        char temp = text[i];
+        text[i] = text[length - 1 - i];
+        text[length - 1 - i] = temp;
+    }
+
+    return text;
+}
+
+int main() {
+    char text[200], reversed[200];
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    strcpy(reversed, text);
+    strrev(reversed);
+
+    if (strcmp(text, reversed) == 0)
+        cout << "Palindrome";
+    else
+        cout << "Not a palindrome";
+
+    return 0;
+}
+12. Find the first occurrence of a character using strchr()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char text[200], ch;
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    cout << "Enter a character to find: ";
+    cin >> ch;
+
+    char* result = strchr(text, ch);
+
+    if (result != nullptr)
+        cout << "First occurrence is at position "
+             << result - text + 1;
+    else
+        cout << "Character not found";
+
+    return 0;
+}
+13. Find the last occurrence of a character using strrchr()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char text[200], ch;
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    cout << "Enter a character to find: ";
+    cin >> ch;
+
+    char* result = strrchr(text, ch);
+
+    if (result != nullptr)
+        cout << "Last occurrence is at position "
+             << result - text + 1;
+    else
+        cout << "Character not found";
+
+    return 0;
+}
+14. Find a substring using strstr()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char text[200], part[100];
+
+    cout << "Enter the main string: ";
+    cin.getline(text, 200);
+
+    cout << "Enter the substring: ";
+    cin.getline(part, 100);
+
+    char* result = strstr(text, part);
+
+    if (result != nullptr)
+        cout << "Substring found at position " << result - text + 1;
+    else
+        cout << "Substring not found";
+
+    return 0;
+}
+15. Check whether one string is present in another using strstr()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char text[200], search[100];
+
+    cout << "Enter the main string: ";
+    cin.getline(text, 200);
+
+    cout << "Enter the string to search for: ";
+    cin.getline(search, 100);
+
+    if (strstr(text, search) != nullptr)
+        cout << "String is present";
+    else
+        cout << "String is not present";
+
+    return 0;
+}
+16. Count words using strlen() and spaces
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char text[300];
+
+    cout << "Enter a sentence: ";
+    cin.getline(text, 300);
+
+    int words = 0;
+    bool insideWord = false;
+
+    for (int i = 0; i < strlen(text); i++) {
+        if (text[i] != ' ' && !insideWord) {
+            words++;
+            insideWord = true;
+        } else if (text[i] == ' ') {
+            insideWord = false;
+        }
+    }
+
+    cout << "Number of words: " << words;
+    return 0;
+}
+17. Remove all vowels from a string
+#include <iostream>
+#include <cstring>
+#include <cctype>
+using namespace std;
+
+int main() {
+    char text[200];
+
+    cout << "Enter a string: ";
+    cin.getline(text, 200);
+
+    int writeIndex = 0;
+
+    for (int readIndex = 0; readIndex < strlen(text); readIndex++) {
+        char ch = tolower(static_cast<unsigned char>(text[readIndex]));
+
+        if (ch != 'a' && ch != 'e' && ch != 'i' &&
+            ch != 'o' && ch != 'u') {
+            text[writeIndex] = text[readIndex];
+            writeIndex++;
+        }
+    }
+
+    text[writeIndex] = '\0';
+
+    cout << "Without vowels: " << text;
+    return 0;
+}
+18. Copy the first five characters using strncpy()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char source[200], destination[6];
+
+    cout << "Enter a string: ";
+    cin.getline(source, 200);
+
+    strncpy(destination, source, 5);
+    destination[5] = '\0';
+
+    cout << "Copied characters: " << destination;
+    return 0;
+}
+19. Join multiple strings into one sentence using strcat()
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char sentence[500] = "";
+    char word[100];
+    int n;
+
+    cout << "How many words do you want to join? ";
+    cin >> n;
+    cin.ignore();
+
+    for (int i = 0; i < n; i++) {
+        cout << "Enter word or phrase " << i + 1 << ": ";
+        cin.getline(word, 100);
+
+        if (i > 0)
+            strcat(sentence, " ");
+
+        strcat(sentence, word);
+    }
+
+    cout << "Sentence: " << sentence;
+    return 0;
+}
+20. Check whether two strings are anagrams
+This version ignores spaces and letter case. For example, Listen and Silent are anagrams.
+#include <iostream>
+#include <cstring>
+#include <cctype>
+using namespace std;
+
+int main() {
+    char first[200], second[200];
+    int counts[256] = {};
+
+    cout << "Enter the first string: ";
+    cin.getline(first, 200);
+
+    cout << "Enter the second string: ";
+    cin.getline(second, 200);
+
+    for (int i = 0; i < strlen(first); i++) {
+        unsigned char ch = first[i];
+        if (ch != ' ')
+            counts[tolower(ch)]++;
+    }
+
+    for (int i = 0; i < strlen(second); i++) {
+        unsigned char ch = second[i];
+        if (ch != ' ')
+            counts[tolower(ch)]--;
+    }
+
+    bool areAnagrams = true;
+    for (int i = 0; i < 256; i++) {
+        if (counts[i] != 0) {
+            areAnagrams = false;
+            break;
+        }
+    }
+
+    if (areAnagrams) cout << "The strings are anagrams";
+    else cout << "The strings are not anagrams";
+
+    return 0;
+}
